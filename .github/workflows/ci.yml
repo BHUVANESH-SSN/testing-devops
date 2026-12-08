@@ -18,7 +18,7 @@ jobs:
   test-and-build:
 
     # GitHub provides an Ubuntu machine for this job
-    runs-on: runs-on: self-hosted
+    runs-on: self-hosted
 
     steps:
 
