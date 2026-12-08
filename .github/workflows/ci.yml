@@ -1,0 +1,41 @@
+
+name: My First CI Pipeline
+
+# When should this pipeline execute?
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+# What work should GitHub perform?
+
+jobs:
+
+  test-and-build:
+
+    # GitHub provides an Ubuntu machine for this job
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download our repository code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Step 3: Execute unit tests
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      # Step 4: Check whether Python files compile
+      - name: Build application
+        run: python -m compileall -q src
